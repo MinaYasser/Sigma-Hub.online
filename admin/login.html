@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login | Sigma Hub</title>
+  <link rel="icon" href="../assets/logo.png" type="image/png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- PWA Meta Tags -->
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#070d1a">
+  <link rel="apple-touch-icon" href="/assets/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <style>
+    .login-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      padding: 20px;
+      background: #070d1a;
+    }
+
+    /* Animated gradient background */
+    .login-bg {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      z-index: 0;
+    }
+
+    .login-bg .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      animation: orbFloat 8s ease-in-out infinite;
+    }
+
+    .login-bg .orb-1 {
+      width: 400px; height: 400px;
+      background: rgba(26, 143, 227, 0.15);
+      top: -100px; right: -100px;
+      animation-delay: 0s;
+    }
+
+    .login-bg .orb-2 {
+      width: 350px; height: 350px;
+      background: rgba(245, 166, 35, 0.1);
+      bottom: -80px; left: -80px;
+      animation-delay: 3s;
+    }
+
+    .login-bg .orb-3 {
+      width: 250px; height: 250px;
+      background: rgba(139, 92, 246, 0.1);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      animation-delay: 5s;
+    }
+
+    @keyframes orbFloat {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(30px, -20px) scale(1.05); }
+      66% { transform: translate(-20px, 30px) scale(0.95); }
+    }
+
+    /* Grid lines background */
+    .login-bg::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-image: 
+        linear-gradient(rgba(26, 143, 227, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(26, 143, 227, 0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      z-index: 1;
+    }
+
+    /* Login Card */
+    .login-card {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 420px;
+      background: linear-gradient(145deg, rgba(17, 29, 51, 0.95), rgba(10, 22, 40, 0.98));
+      border: 1px solid rgba(26, 143, 227, 0.15);
+      border-radius: 24px;
+      padding: 48px 36px;
+      backdrop-filter: blur(20px);
+      box-shadow: 
+        0 0 60px rgba(26, 143, 227, 0.08),
+        0 25px 50px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+
+    [data-theme="light"] .login-page { background: #f0f4f8; }
+    [data-theme="light"] .login-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.98), rgba(240, 244, 248, 0.98));
+      border-color: rgba(26, 143, 227, 0.12);
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1), 0 0 60px rgba(26, 143, 227, 0.05);
+    }
+    [data-theme="light"] .login-bg .orb-1 { background: rgba(26, 143, 227, 0.08); }
+    [data-theme="light"] .login-bg .orb-2 { background: rgba(245, 166, 35, 0.06); }
+    [data-theme="light"] .login-bg .orb-3 { background: rgba(139, 92, 246, 0.06); }
+    [data-theme="light"] .login-bg::before {
+      background-image: 
+        linear-gradient(rgba(26, 143, 227, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(26, 143, 227, 0.04) 1px, transparent 1px);
+    }
+
+    /* Logo */
+    .login-logo {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .login-logo img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin: 0 auto 16px;
+      border: 3px solid rgba(26, 143, 227, 0.3);
+      box-shadow: 0 0 25px rgba(26, 143, 227, 0.2);
+      background: #0d1a2e;
+      padding: 8px;
+    }
+
+    [data-theme="light"] .login-logo img {
+      background: #fff;
+      border-color: rgba(26, 143, 227, 0.2);
+      box-shadow: 0 0 25px rgba(26, 143, 227, 0.1);
+    }
+
+    .login-logo h2 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: 1px;
+    }
+
+    [data-theme="light"] .login-logo h2 { color: #0a1628; }
+
+    .login-logo h2 span {
+      background: linear-gradient(135deg, #1a8fe3, #4db0f0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .login-logo p {
+      color: rgba(255, 255, 255, 0.45);
+      font-size: 0.9rem;
+      margin-top: 6px;
+    }
+
+    [data-theme="light"] .login-logo p { color: rgba(10, 22, 40, 0.5); }
+
+    /* Form Inputs */
+    .login-form .form-group {
+      margin-bottom: 22px;
+    }
+
+    .login-form .form-label {
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    [data-theme="light"] .login-form .form-label { color: rgba(10, 22, 40, 0.7); }
+
+    .login-form .input-wrapper {
+      position: relative;
+    }
+
+    .login-form .input-wrapper i {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: rgba(26, 143, 227, 0.5);
+      font-size: 0.95rem;
+      z-index: 2;
+    }
+
+    [dir="rtl"] .login-form .input-wrapper i {
+      left: auto;
+      right: 16px;
+    }
+
+    .login-form .form-input {
+      width: 100%;
+      padding: 14px 16px 14px 46px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 2px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      color: #fff;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+    }
+
+    [dir="rtl"] .login-form .form-input {
+      padding: 14px 46px 14px 16px;
+    }
+
+    [data-theme="light"] .login-form .form-input {
+      background: rgba(10, 22, 40, 0.03);
+      border-color: rgba(10, 22, 40, 0.1);
+      color: #0a1628;
+    }
+
+    .login-form .form-input:focus {
+      border-color: var(--primary);
+      background: rgba(26, 143, 227, 0.05);
+      box-shadow: 0 0 0 3px rgba(26, 143, 227, 0.1);
+    }
+
+    .login-form .form-input::placeholder {
+      color: rgba(255, 255, 255, 0.25);
+    }
+
+    [data-theme="light"] .login-form .form-input::placeholder {
+      color: rgba(10, 22, 40, 0.3);
+    }
+
+    /* Login Button */
+    .login-btn {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #1a8fe3 0%, #0d5ca8 100%);
+      color: white;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .login-btn::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%; 
+      width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .login-btn:hover::before {
+      left: 100%;
+    }
+
+    .login-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(26, 143, 227, 0.4);
+    }
+
+    .login-btn:active {
+      transform: translateY(0);
+    }
+
+    /* Back link */
+    .login-back {
+      text-align: center;
+      margin-top: 28px;
+    }
+
+    .login-back a {
+      color: rgba(255, 255, 255, 0.35);
+      font-size: 0.85rem;
+      transition: all 0.3s;
+      text-decoration: none;
+    }
+
+    [data-theme="light"] .login-back a { color: rgba(10, 22, 40, 0.4); }
+
+    .login-back a:hover {
+      color: var(--primary);
+    }
+
+    /* Divider */
+    .login-divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 20px 0 0;
+      color: rgba(255, 255, 255, 0.15);
+      font-size: 0.75rem;
+    }
+
+    [data-theme="light"] .login-divider { color: rgba(10, 22, 40, 0.15); }
+
+    .login-divider::before,
+    .login-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    [data-theme="light"] .login-divider::before,
+    [data-theme="light"] .login-divider::after {
+      background: rgba(10, 22, 40, 0.08);
+    }
+
+    /* Toggle buttons */
+    .login-toggles {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 100;
+      display: flex;
+      gap: 8px;
+    }
+
+    [dir="rtl"] .login-toggles {
+      right: auto;
+      left: 20px;
+    }
+
+    .login-toggles .toggle-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    [data-theme="light"] .login-toggles .toggle-btn {
+      background: rgba(10, 22, 40, 0.05);
+      border-color: rgba(10, 22, 40, 0.1);
+    }
+
+    /* Responsive */
+    @media (max-width: 480px) {
+      .login-card {
+        padding: 36px 24px;
+        border-radius: 20px;
+      }
+    }
+  </style>
+</head>
+<body data-page="admin-login">
+
+  <!-- Toggle buttons -->
+  <div class="login-toggles">
+    <button class="toggle-btn" onclick="toggleTheme()"><i id="themeIcon" class="fas fa-sun"></i></button>
+    <button class="toggle-btn" onclick="toggleLang()" id="langBtn" style="font-weight:700;font-size:0.8rem">عربي</button>
+  </div>
+
+  <div class="login-page">
+    <!-- Animated Background -->
+    <div class="login-bg">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+
+    <!-- Login Card -->
+    <div class="login-card">
+      <div class="login-logo">
+        <img src="../assets/logo.png" alt="Sigma Hub">
+        <h2>SIGMA <span>HUB</span></h2>
+        <p data-i18n="admin_login_desc">Sign in to manage your courses</p>
+      </div>
+
+      <form id="loginForm" class="login-form">
+        <div class="form-group">
+          <label class="form-label" data-i18n="admin_email">Email Address</label>
+          <div class="input-wrapper">
+            <i class="fas fa-envelope"></i>
+            <input type="email" class="form-input" name="email" required data-i18n-placeholder="admin_email">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-i18n="admin_password">Password</label>
+          <div class="input-wrapper">
+            <i class="fas fa-lock"></i>
+            <input type="password" class="form-input" name="password" required data-i18n-placeholder="admin_password">
+          </div>
+        </div>
+        <button type="submit" class="login-btn">
+          <i class="fas fa-sign-in-alt"></i> <span data-i18n="admin_login_btn">Sign In</span>
+        </button>
+      </form>
+
+      <div class="login-divider">Sigma Hub Admin</div>
+
+      <div class="login-back">
+        <a href="../index.html"><i class="fas fa-arrow-left"></i> <span data-i18n="nav_home">Home</span></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+  <script src="../js/firebase-config.js"></script>
+  <script src="../js/translations.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

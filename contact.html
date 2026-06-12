@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact Sigma Hub for inquiries about our professional courses in Cybersecurity, AI, and German Language.">
+  <title>Contact Us | Sigma Hub</title>
+  <link rel="icon" href="assets/logo.png" type="image/png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- PWA Meta Tags -->
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#070d1a">
+  <link rel="apple-touch-icon" href="/assets/icon-192.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body data-page="contact">
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="navbar-brand">
+        <img src="assets/logo.png" alt="Sigma Hub Logo">
+        <span>SIGMA</span> HUB
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html" data-i18n="nav_home">Home</a>
+        <a href="courses.html" data-i18n="nav_courses">Courses</a>
+        <a href="contact.html" class="active" data-i18n="nav_contact">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <button class="toggle-btn" onclick="toggleTheme()" title="Toggle Theme">
+          <i id="themeIcon" class="fas fa-sun"></i>
+        </button>
+        <button class="toggle-btn" onclick="toggleLang()" id="langBtn" style="font-weight:700;font-size:0.8rem">عربي</button>
+        <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <section class="page-header">
+    <h1 data-i18n="contact_title">Get in Touch</h1>
+    <p data-i18n="contact_desc">Have questions or need support? We're here to help!</p>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact-section">
+    <div class="container">
+      <div class="contact-grid">
+        <!-- Contact Info -->
+        <div>
+          <div class="contact-info-card reveal">
+            <div class="icon"><i class="fas fa-envelope"></i></div>
+            <div>
+              <h4 data-i18n="contact_email_title">Email Us</h4>
+              <p class="site-email">info@sigma-hub.online</p>
+            </div>
+          </div>
+          <div class="contact-info-card reveal">
+            <div class="icon"><i class="fas fa-phone"></i></div>
+            <div>
+              <h4 data-i18n="contact_phone_title">Call Us</h4>
+              <p class="site-phone"></p>
+            </div>
+          </div>
+          <div class="contact-info-card reveal">
+            <div class="icon" style="background:rgba(37,211,102,0.1);color:#25d366"><i class="fab fa-whatsapp"></i></div>
+            <div>
+              <h4 data-i18n="contact_whatsapp_title">Message on WhatsApp</h4>
+              <p><a href="#" class="site-whatsapp"></a></p>
+            </div>
+          </div>
+          <div class="contact-info-card reveal">
+            <div class="icon"><i class="fas fa-clock"></i></div>
+            <div>
+              <h4 data-i18n="contact_hours_title">Working Hours</h4>
+              <p data-i18n="contact_hours_val">24 Hours / 7 Days a Week</p>
+            </div>
+          </div>
+
+          <!-- Social Media -->
+          <div class="contact-info-card reveal" style="border:none;background:transparent;padding:0;margin-top:var(--space-lg)">
+            <div class="footer-social" style="flex-wrap:wrap">
+              <a href="#" class="social-facebook" target="_blank"><i class="fab fa-facebook-f"></i></a>
+              <a href="#" class="social-instagram" target="_blank"><i class="fab fa-instagram"></i></a>
+              <a href="#" class="social-twitter" target="_blank"><i class="fab fa-twitter"></i></a>
+              <a href="#" class="social-linkedin" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#" class="social-youtube" target="_blank"><i class="fab fa-youtube"></i></a>
+              <a href="#" class="social-tiktok" target="_blank"><i class="fab fa-tiktok"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="contact-form-card reveal">
+          <h3 data-i18n="contact_form_title" style="margin-bottom:var(--space-xl)">Send us a Message</h3>
+          <form id="contactForm" onsubmit="submitContactForm(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" data-i18n="contact_name">Your Name</label>
+                <input type="text" class="form-input" name="contactName" required data-i18n-placeholder="contact_name">
+              </div>
+              <div class="form-group">
+                <label class="form-label" data-i18n="contact_email">Email Address</label>
+                <input type="email" class="form-input" name="contactEmail" required data-i18n-placeholder="contact_email">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" data-i18n="contact_phone">Phone Number</label>
+                <input type="tel" class="form-input" name="contactPhone" data-i18n-placeholder="contact_phone">
+              </div>
+              <div class="form-group">
+                <label class="form-label" data-i18n="contact_subject">Subject</label>
+                <input type="text" class="form-input" name="contactSubject" required data-i18n-placeholder="contact_subject">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" data-i18n="contact_message">Your Message</label>
+              <textarea class="form-textarea" name="contactMessage" rows="5" required data-i18n-placeholder="contact_message"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg" style="width:100%">
+              <i class="fas fa-paper-plane"></i> <span data-i18n="contact_submit">Send Message</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Subscribe Modal -->
+  <div class="modal-overlay" id="subscribeModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="subModalTitle" data-i18n="sub_title">Subscribe to Course</h3>
+        <button class="modal-close" onclick="closeModal('subscribeModal')"><i class="fas fa-times"></i></button>
+      </div>
+      <form class="modal-body" id="subscribeForm" onsubmit="submitSubscription(event)">
+        <input type="hidden" name="courseId" id="subCourseId">
+        <input type="hidden" name="courseName" id="subCourseName">
+        <div class="form-group">
+          <label class="form-label" data-i18n="sub_name">Full Name</label>
+          <input type="text" class="form-input" name="studentName" required data-i18n-placeholder="sub_name">
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-i18n="sub_email">Email Address</label>
+          <input type="email" class="form-input" name="studentEmail" required data-i18n-placeholder="sub_email">
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-i18n="sub_phone">Phone Number</label>
+          <input type="tel" class="form-input" name="studentPhone" required data-i18n-placeholder="sub_phone">
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-i18n="sub_message">Additional Notes (Optional)</label>
+          <textarea class="form-textarea" name="message" rows="3" data-i18n-placeholder="sub_message"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%"><i class="fas fa-paper-plane"></i> <span data-i18n="sub_submit">Submit Application</span></button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="navbar-brand">
+            <img src="assets/logo.png" alt="Sigma Hub" style="height:40px;width:40px;border-radius:50%;object-fit:cover;padding:2px;background:var(--bg-secondary);border:2px solid rgba(var(--primary-rgb),0.2)">
+          </a>
+          <p data-i18n="footer_desc">Professional academy for technology, cybersecurity, AI, and German language courses.</p>
+          <div class="footer-social">
+            <a href="#" class="social-facebook" target="_blank"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-instagram" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-twitter" target="_blank"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-linkedin" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" class="social-youtube" target="_blank"><i class="fab fa-youtube"></i></a>
+            <a href="#" class="social-tiktok" target="_blank"><i class="fab fa-tiktok"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer_links">Quick Links</h4>
+          <ul>
+            <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+            <li><a href="courses.html" data-i18n="footer_courses">Our Courses</a></li>
+            <li><a href="contact.html" data-i18n="footer_contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer_contact_title">Contact Info</h4>
+          <ul class="footer-contact">
+            <li><i class="fas fa-envelope"></i> <span class="site-email">info@sigma-hub.online</span></li>
+            <li><i class="fas fa-phone"></i> <span class="site-phone"></span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Sigma Hub. <span data-i18n="footer_rights">All Rights Reserved</span>.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/translations.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

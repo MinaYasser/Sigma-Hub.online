@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Courses | Sigma Hub Admin</title>
+  <link rel="icon" href="../assets/logo.png" type="image/png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body data-page="admin-courses">
+
+  <div class="admin-layout">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+      <div class="sidebar-header">
+        <img src="../assets/logo.png" alt="Sigma Hub" style="height:32px">
+        <h3>SIGMA <span>HUB</span></h3>
+        <button class="sidebar-close-btn"><i class="fas fa-times"></i></button>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="sidebar-section">
+          <div class="sidebar-section-title" data-i18n="admin_overview">Overview</div>
+          <a href="dashboard.html" class="sidebar-link"><i class="fas fa-chart-pie"></i> <span data-i18n="admin_dashboard">Dashboard</span></a>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-section-title" data-i18n="admin_management">Management</div>
+          <a href="courses.html" class="sidebar-link active"><i class="fas fa-graduation-cap"></i> <span data-i18n="admin_courses">Courses</span></a>
+          <a href="categories.html" class="sidebar-link"><i class="fas fa-tags"></i> <span data-i18n="admin_categories">Categories</span></a>
+          <a href="admins.html" class="sidebar-link admin-only"><i class="fas fa-users-cog"></i> <span data-i18n="admin_admins">Admins</span></a>
+          <a href="subscriptions.html" class="sidebar-link"><i class="fas fa-user-plus"></i> <span data-i18n="admin_subs">Subscriptions</span></a>
+          <a href="messages.html" class="sidebar-link"><i class="fas fa-envelope"></i> <span data-i18n="admin_messages">Messages</span></a>
+          <a href="settings.html" class="sidebar-link"><i class="fas fa-cog"></i> <span data-i18n="admin_settings">Settings</span></a>
+        </div>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="avatar">A</div>
+          <div class="user-info"><div class="user-name">Admin</div><div class="user-role">Admin</div></div>
+        </div>
+        <button class="btn btn-ghost btn-sm" style="width:100%;margin-top:var(--space-sm)" onclick="logoutAdmin()">
+          <i class="fas fa-sign-out-alt"></i> <span data-i18n="admin_logout">Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="sidebar-overlay"></div>
+
+    <main class="admin-main">
+      <header class="admin-header">
+        <div class="admin-header-left">
+          <button class="sidebar-toggle-btn"><i class="fas fa-bars"></i></button>
+          <h2 data-i18n="admin_courses">Courses</h2>
+        </div>
+        <div class="admin-header-right">
+          <button class="toggle-btn" onclick="toggleTheme()"><i id="themeIcon" class="fas fa-sun"></i></button>
+          <button class="toggle-btn" onclick="toggleLang()" id="langBtn" style="font-weight:700;font-size:0.8rem">عربي</button>
+          <a href="../index.html" class="toggle-btn" title="View Site"><i class="fas fa-external-link-alt"></i></a>
+        </div>
+      </header>
+
+      <div class="admin-content">
+        <div class="data-table-wrapper">
+          <div class="data-table-header">
+            <h3 data-i18n="admin_courses">Courses</h3>
+            <button class="btn btn-primary btn-sm" onclick="resetCourseForm()">
+              <i class="fas fa-plus"></i> <span data-i18n="course_add">Add Course</span>
+            </button>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th data-i18n="course_title_label">Title</th>
+                  <th data-i18n="course_category">Category</th>
+                  <th data-i18n="course_hours">Hours</th>
+                  <th data-i18n="course_price">Price</th>
+                  <th data-i18n="course_status">Status</th>
+                  <th data-i18n="actions">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="coursesTableBody">
+                <tr><td colspan="6" style="text-align:center;padding:40px"><div class="spinner" style="margin:0 auto"></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Course Modal -->
+  <div class="modal-overlay" id="courseModal">
+    <div class="modal" style="max-width:600px">
+      <div class="modal-header">
+        <h3 id="courseModalTitle" data-i18n="course_add">Add Course</h3>
+        <button class="modal-close" onclick="closeModal('courseModal')"><i class="fas fa-times"></i></button>
+      </div>
+      <form class="modal-body" id="courseForm" onsubmit="saveCourse(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label"><span data-i18n="course_title_label">Course Title</span> (EN)</label>
+            <input type="text" class="form-input" name="title_en" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label"><span data-i18n="course_title_label">Course Title</span> (AR)</label>
+            <input type="text" class="form-input" name="title_ar" dir="rtl" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label"><span data-i18n="course_desc_label">Description</span> (EN)</label>
+            <textarea class="form-textarea" name="description_en" rows="3" required></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label"><span data-i18n="course_desc_label">Description</span> (AR)</label>
+            <textarea class="form-textarea" name="description_ar" rows="3" dir="rtl" required></textarea>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" data-i18n="course_category">Category</label>
+            <select class="form-select category-select" name="category" required>
+              <option value="">Select Category</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="course_hours">Duration (Hours)</label>
+            <input type="number" class="form-input" name="hours" min="0" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label"><span data-i18n="course_price">Price</span> (EN)</label>
+            <input type="text" class="form-input" name="price_en" placeholder="e.g. 500 EGP or Free">
+          </div>
+          <div class="form-group">
+            <label class="form-label"><span data-i18n="course_price">Price</span> (AR)</label>
+            <input type="text" class="form-input" name="price_ar" dir="rtl" placeholder="مثلاً: ٥٠٠ ج.م أو مجاناً">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" data-i18n="course_status">Status</label>
+            <select class="form-select" name="status">
+              <option value="active" data-i18n="course_active">Active</option>
+              <option value="inactive" data-i18n="course_inactive">Inactive</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="course_image">Image URL</label>
+            <input type="url" class="form-input" name="imageUrl" placeholder="https://...">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">
+              <span data-i18n="course_curriculum">Curriculum</span> (EN)
+              <br><small style="color:var(--text-muted)" data-i18n="course_curriculum_hint">(Separate topics with ' – ')</small>
+            </label>
+            <textarea class="form-textarea" name="curriculum_en" rows="3" placeholder="Topic 1 – Topic 2"></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">
+              <span data-i18n="course_curriculum">Curriculum</span> (AR)
+              <br><small style="color:var(--text-muted)" data-i18n="course_curriculum_hint">(Separate topics with ' – ')</small>
+            </label>
+            <textarea class="form-textarea" name="curriculum_ar" rows="3" dir="rtl" placeholder="موضوع ١ – موضوع ٢"></textarea>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%" id="courseSubmitBtn">
+          <i class="fas fa-save"></i> <span data-i18n="course_save">Save Course</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+  <script src="../js/firebase-config.js"></script>
+  <script src="../js/translations.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

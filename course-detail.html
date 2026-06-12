@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Course Details - Sigma Hub Professional Academy">
+  <title>Course Details | Sigma Hub</title>
+  <link rel="icon" href="assets/logo.png" type="image/png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- PWA Meta Tags -->
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#070d1a">
+  <link rel="apple-touch-icon" href="/assets/icon-192.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+  <link rel="stylesheet" href="css/main.css">
+  <style>
+    .course-detail-section {
+      padding: calc(var(--navbar-height) + var(--space-2xl)) 0 var(--space-4xl);
+      min-height: 100vh;
+    }
+
+    .course-detail-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: var(--space-2xl);
+      align-items: start;
+    }
+
+    /* Course Main Info */
+    .course-main {
+      background: var(--bg-card);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border-color);
+      overflow: hidden;
+    }
+
+    .course-hero-img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      background: var(--gradient-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .course-hero-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .course-hero-placeholder {
+      width: 100%;
+      height: 320px;
+      background: var(--gradient-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .course-hero-placeholder i {
+      font-size: 5rem;
+      color: rgba(255,255,255,0.25);
+    }
+
+    .course-hero-placeholder .course-badge-overlay {
+      position: absolute;
+      top: var(--space-lg);
+      left: var(--space-lg);
+    }
+
+    [dir="rtl"] .course-hero-placeholder .course-badge-overlay {
+      left: auto;
+      right: var(--space-lg);
+    }
+
+    .course-detail-body {
+      padding: var(--space-2xl);
+    }
+
+    .course-category-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 16px;
+      border-radius: var(--radius-full);
+      background: rgba(var(--primary-rgb), 0.1);
+      color: var(--primary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: var(--space-lg);
+    }
+
+    .course-detail-body h1 {
+      font-size: 1.8rem;
+      margin-bottom: var(--space-md);
+      line-height: 1.3;
+    }
+
+    .course-detail-body .description {
+      color: var(--text-secondary);
+      font-size: 1rem;
+      line-height: 1.9;
+      margin-bottom: var(--space-xl);
+    }
+
+    .course-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-lg);
+      margin-bottom: var(--space-2xl);
+      padding-bottom: var(--space-xl);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .course-meta-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+    }
+
+    .course-meta-item i {
+      color: var(--accent);
+      font-size: 1.1rem;
+      width: 20px;
+      text-align: center;
+    }
+
+    .course-meta-item strong {
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    /* Curriculum Section */
+    .curriculum-section h2 {
+      font-size: 1.3rem;
+      margin-bottom: var(--space-lg);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .curriculum-section h2 i {
+      color: var(--primary);
+    }
+
+    .curriculum-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .curriculum-list li {
+      padding: 14px var(--space-lg);
+      border-radius: var(--radius-md);
+      background: var(--bg-tertiary);
+      margin-bottom: var(--space-sm);
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      transition: all var(--transition-fast);
+    }
+
+    .curriculum-list li:hover {
+      background: rgba(var(--primary-rgb), 0.08);
+      color: var(--text-primary);
+      transform: translateX(5px);
+    }
+
+    [dir="rtl"] .curriculum-list li:hover {
+      transform: translateX(-5px);
+    }
+
+    .curriculum-list li .num {
+      width: 30px;
+      height: 30px;
+      min-width: 30px;
+      border-radius: 50%;
+      background: rgba(var(--primary-rgb), 0.15);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+
+    /* Sidebar */
+    .course-sidebar {
+      position: sticky;
+      top: calc(var(--navbar-height) + var(--space-lg));
+    }
+
+    .sidebar-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border-color);
+      overflow: hidden;
+      margin-bottom: var(--space-lg);
+    }
+
+    .price-section {
+      padding: var(--space-2xl);
+      text-align: center;
+      background: var(--gradient-primary);
+      color: white;
+    }
+
+    .price-label {
+      font-size: 0.9rem;
+      opacity: 0.85;
+      margin-bottom: var(--space-xs);
+    }
+
+    .price-value {
+      font-size: 2.8rem;
+      font-weight: 900;
+      margin-bottom: var(--space-xs);
+    }
+
+    .price-value.free {
+      font-size: 2.2rem;
+    }
+
+    .price-currency {
+      font-size: 1rem;
+      font-weight: 400;
+      opacity: 0.8;
+    }
+
+    .sidebar-body {
+      padding: var(--space-xl);
+    }
+
+    .sidebar-info-list {
+      list-style: none;
+      padding: 0;
+      margin-bottom: var(--space-xl);
+    }
+
+    .sidebar-info-list li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border-light);
+      font-size: 0.9rem;
+    }
+
+    .sidebar-info-list li:last-child {
+      border-bottom: none;
+    }
+
+    .sidebar-info-list li .label {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      color: var(--text-muted);
+    }
+
+    .sidebar-info-list li .label i {
+      color: var(--primary);
+      width: 18px;
+      text-align: center;
+    }
+
+    .sidebar-info-list li .value {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .enroll-btn {
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: var(--radius-md);
+      background: var(--gradient-accent);
+      color: white;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all var(--transition-base);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .enroll-btn::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .enroll-btn:hover::before { left: 100%; }
+
+    .enroll-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px rgba(var(--accent-rgb), 0.4);
+    }
+
+    .share-section {
+      padding: var(--space-xl);
+      border-top: 1px solid var(--border-color);
+    }
+
+    .share-section h4 {
+      font-size: 0.9rem;
+      margin-bottom: var(--space-md);
+      color: var(--text-muted);
+    }
+
+    .share-btns {
+      display: flex;
+      gap: var(--space-sm);
+    }
+
+    .share-btns a {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-md);
+      background: var(--bg-tertiary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+      transition: all var(--transition-fast);
+    }
+
+    .share-btns a:hover {
+      background: var(--primary);
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    /* Back link */
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: var(--space-xl);
+      transition: color var(--transition-fast);
+    }
+
+    .back-link:hover { color: var(--primary); }
+
+    /* Loading */
+    .course-loading {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 400px;
+      gap: var(--space-md);
+      color: var(--text-muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .course-detail-grid {
+        grid-template-columns: 1fr;
+      }
+      .course-sidebar {
+        position: static;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .course-detail-body {
+        padding: var(--space-xl);
+      }
+      .course-detail-body h1 {
+        font-size: 1.4rem;
+      }
+      .course-hero-placeholder,
+      .course-hero-img {
+        height: 220px;
+      }
+      .course-meta-row {
+        gap: var(--space-md);
+      }
+      .price-value {
+        font-size: 2.2rem;
+      }
+    }
+  </style>
+</head>
+<body data-page="course-detail">
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="navbar-brand">
+        <img src="assets/logo.png" alt="Sigma Hub Logo">
+        <span>SIGMA</span> HUB
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html" data-i18n="nav_home">Home</a>
+        <a href="courses.html" class="active" data-i18n="nav_courses">Courses</a>
+        <a href="contact.html" data-i18n="nav_contact">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <button class="toggle-btn" onclick="toggleTheme()" title="Toggle Theme">
+          <i id="themeIcon" class="fas fa-sun"></i>
+        </button>
+        <button class="toggle-btn" onclick="toggleLang()" id="langBtn" style="font-weight:700;font-size:0.8rem">عربي</button>
+        <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Course Detail -->
+  <section class="course-detail-section">
+    <div class="container">
+      <a href="courses.html" class="back-link">
+        <i class="fas fa-arrow-left"></i>
+        <span data-i18n="back_to_courses">Back to Courses</span>
+      </a>
+
+      <!-- Loading State -->
+      <div id="courseLoading" class="course-loading">
+        <div class="page-loader">
+          <div class="loader-brand">SIGMA <span>HUB</span></div>
+          <div class="loader-dots"><span></span><span></span><span></span></div>
+        </div>
+      </div>
+
+      <!-- Course Content (hidden until loaded) -->
+      <div id="courseContent" style="display:none">
+        <div class="course-detail-grid">
+          <!-- Main Content -->
+          <div class="course-main">
+            <div id="courseImage" class="course-hero-placeholder">
+              <i class="fas fa-graduation-cap"></i>
+            </div>
+            <div class="course-detail-body">
+              <span id="courseBadge" class="course-category-badge">
+                <i class="fas fa-layer-group"></i>
+                <span id="courseCategory">Category</span>
+              </span>
+              <h1 id="courseTitle">Course Title</h1>
+              <p id="courseDescription" class="description">Course description goes here...</p>
+
+              <div class="course-meta-row">
+                <div class="course-meta-item">
+                  <i class="fas fa-clock"></i>
+                  <span id="courseHours">60</span>&nbsp;<span data-i18n="hours">Hours</span>
+                </div>
+                <div class="course-meta-item">
+                  <i class="fas fa-signal"></i>
+                  <span data-i18n="course_level">Level:</span>&nbsp;
+                  <strong data-i18n="course_all_levels">All Levels</strong>
+                </div>
+                <div class="course-meta-item">
+                  <i class="fas fa-certificate"></i>
+                  <span data-i18n="course_certificate">Certificate Included</span>
+                </div>
+              </div>
+
+              <!-- Curriculum -->
+              <div class="curriculum-section" id="curriculumSection">
+                <h2><i class="fas fa-list-ol"></i> <span data-i18n="course_curriculum">Course Curriculum</span></h2>
+                <ul class="curriculum-list" id="curriculumList"></ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sidebar -->
+          <div class="course-sidebar">
+            <div class="sidebar-card">
+              <div class="price-section">
+                <div class="price-label" data-i18n="course_price_label">Course Price</div>
+                <div class="price-value" id="coursePrice">Free</div>
+              </div>
+              <div class="sidebar-body">
+                <ul class="sidebar-info-list">
+                  <li>
+                    <span class="label"><i class="fas fa-clock"></i> <span data-i18n="course_duration">Duration</span></span>
+                    <span class="value" id="sideHours">60 hrs</span>
+                  </li>
+                  <li>
+                    <span class="label"><i class="fas fa-layer-group"></i> <span data-i18n="course_cat">Category</span></span>
+                    <span class="value" id="sideCategory">-</span>
+                  </li>
+                  <li>
+                    <span class="label"><i class="fas fa-signal"></i> <span data-i18n="course_level_label">Level</span></span>
+                    <span class="value" data-i18n="course_all_levels">All Levels</span>
+                  </li>
+                  <li>
+                    <span class="label"><i class="fas fa-certificate"></i> <span data-i18n="course_cert">Certificate</span></span>
+                    <span class="value" data-i18n="course_yes">Yes</span>
+                  </li>
+                  <li>
+                    <span class="label"><i class="fas fa-globe"></i> <span data-i18n="course_lang">Language</span></span>
+                    <span class="value" data-i18n="course_ar_en">Arabic / English</span>
+                  </li>
+                </ul>
+
+                <button class="enroll-btn" onclick="openEnrollModal()">
+                  <i class="fas fa-rocket"></i>
+                  <span data-i18n="subscribe_btn">Enroll Now</span>
+                </button>
+              </div>
+
+              <div class="share-section">
+                <h4 data-i18n="share_course">Share this Course</h4>
+                <div class="share-btns">
+                  <a href="#" onclick="shareCourse('facebook')" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                  <a href="#" onclick="shareCourse('twitter')" title="Twitter"><i class="fab fa-twitter"></i></a>
+                  <a href="#" onclick="shareCourse('whatsapp')" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                  <a href="#" onclick="shareCourse('copy')" title="Copy Link"><i class="fas fa-link"></i></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Not Found -->
+      <div id="courseNotFound" class="empty-state" style="display:none">
+        <i class="fas fa-search"></i>
+        <p data-i18n="course_not_found">Course not found</p>
+        <a href="courses.html" class="btn btn-primary" style="margin-top:var(--space-lg)">
+          <i class="fas fa-arrow-left"></i> <span data-i18n="back_to_courses">Back to Courses</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Subscription Modal -->
+  <div class="modal-overlay" id="subscribeModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 data-i18n="subscribe_title">Enroll in this Course</h3>
+        <button class="modal-close" onclick="closeModal('subscribeModal')"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <form id="enrollForm" onsubmit="submitEnrollment(event)">
+          <div class="form-group">
+            <label class="form-label" data-i18n="subscribe_name">Full Name</label>
+            <input type="text" class="form-input" name="studentName" required data-i18n-placeholder="subscribe_name">
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="subscribe_email">Email Address</label>
+            <input type="email" class="form-input" name="studentEmail" required data-i18n-placeholder="subscribe_email">
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="subscribe_phone">Phone Number</label>
+            <input type="tel" class="form-input" name="studentPhone" required data-i18n-placeholder="subscribe_phone">
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="subscribe_message">Message / Notes (Optional)</label>
+            <textarea class="form-input" name="message" rows="3" data-i18n-placeholder="subscribe_message_placeholder"></textarea>
+          </div>
+          <input type="hidden" name="courseId" id="enrollCourseId">
+          <input type="hidden" name="courseName" id="enrollCourseName">
+          <button type="submit" class="btn btn-accent btn-lg" style="width:100%;margin-top:var(--space-md)">
+            <i class="fas fa-check-circle"></i> <span data-i18n="subscribe_submit">Submit Enrollment</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="navbar-brand">
+            <img src="assets/logo.png" alt="Sigma Hub" style="height:40px;width:40px;border-radius:50%;object-fit:cover;padding:2px;background:var(--bg-secondary);border:2px solid rgba(var(--primary-rgb),0.2)">
+          </a>
+          <p data-i18n="footer_desc">Professional academy for technology, cybersecurity, AI, and German language courses.</p>
+          <div class="footer-social">
+            <a href="#" class="social-facebook" target="_blank"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-instagram" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-twitter" target="_blank"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-linkedin" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" class="social-youtube" target="_blank"><i class="fab fa-youtube"></i></a>
+            <a href="#" class="social-tiktok" target="_blank"><i class="fab fa-tiktok"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer_links">Quick Links</h4>
+          <ul>
+            <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+            <li><a href="courses.html" data-i18n="footer_courses">Our Courses</a></li>
+            <li><a href="contact.html" data-i18n="footer_contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer_contact_title">Contact Info</h4>
+          <ul class="footer-contact">
+            <li><i class="fas fa-envelope"></i> <span class="site-email">info@sigma-hub.online</span></li>
+            <li><i class="fas fa-phone"></i> <span class="site-phone"></span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Sigma Hub. <span data-i18n="footer_rights">All Rights Reserved</span>.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/translations.js"></script>
+  <script src="js/utils.js"></script>
+  <script>
+    // Initialize
+    document.addEventListener('DOMContentLoaded', () => {
+      initCommon();
+      initParticles();
+      loadCourseDetail();
+      loadSiteSettings();
+      
+      window.addEventListener('sigma-lang-change', () => {
+        loadCourseDetail();
+      });
+    });
+
+    // Get course ID from URL
+    function getCourseId() {
+      const params = new URLSearchParams(window.location.search);
+      return params.get('id');
+    }
+
+    // Load course details
+    async function loadCourseDetail() {
+      const courseId = getCourseId();
+      if (!courseId) {
+        showNotFound();
+        return;
+      }
+
+      try {
+        const doc = await db.collection('courses').doc(courseId).get();
+        if (!doc.exists) {
+          showNotFound();
+          return;
+        }
+
+        const course = doc.data();
+        renderCourse(courseId, course);
+      } catch (err) {
+        console.error('Error loading course:', err);
+        showNotFound();
+      }
+    }
+
+    function renderCourse(id, c) {
+      document.getElementById('courseLoading').style.display = 'none';
+      document.getElementById('courseContent').style.display = 'block';
+
+      const lang = localStorage.getItem('sigma-lang') || 'en';
+      const titleDisplay = lang === 'ar' ? (c.title_ar || c.title || '') : (c.title_en || c.title || '');
+      const descDisplay = lang === 'ar' ? (c.description_ar || c.description || '') : (c.description_en || c.description || '');
+      const currDisplay = lang === 'ar' ? (c.curriculum_ar || c.curriculum || '') : (c.curriculum_en || c.curriculum || '');
+
+      // Title
+      document.title = titleDisplay + ' | Sigma Hub';
+      document.getElementById('courseTitle').textContent = titleDisplay || 'Course';
+      document.getElementById('courseDescription').textContent = descDisplay || '';
+
+      // Category
+      async function setCategoryInfo() {
+        try {
+          const catDoc = await db.collection('categories').doc(c.category || 'other').get();
+          const lang = localStorage.getItem('sigma-lang') || 'en';
+          
+          let catName = '';
+          if (catDoc.exists) {
+            const catData = catDoc.data();
+            catName = lang === 'ar' ? catData.name_ar : catData.name_en;
+          } else {
+            // Fallback for legacy IDs
+            const legacyNames = { cybersecurity: 'Cybersecurity', ai_data: 'AI & Data', german: 'German Language', other: 'Other' };
+            catName = legacyNames[c.category] || c.category || 'Other';
+          }
+
+          const catIcons = { cybersecurity: 'fas fa-shield-alt', ai_data: 'fas fa-brain', german: 'fas fa-language', data_analysis: 'fas fa-chart-bar', other: 'fas fa-graduation-cap' };
+          
+          document.getElementById('courseCategory').textContent = catName;
+          document.querySelector('#courseBadge i').className = catIcons[c.category] || catIcons.other;
+          document.getElementById('sideCategory').textContent = catName;
+        } catch (err) {
+          console.error('Error setting category:', err);
+        }
+      }
+      setCategoryInfo();
+
+      // Hours
+      document.getElementById('courseHours').textContent = c.hours || 0;
+      document.getElementById('sideHours').textContent = (c.hours || 0) + ' ' + t('hours');
+
+      // Price
+      const priceEl = document.getElementById('coursePrice');
+      let priceDisplay = '';
+      if (lang === 'ar') {
+        priceDisplay = c.price_ar || (c.price ? c.price + ' ' + t('egp') : t('free'));
+      } else {
+        priceDisplay = c.price_en || (c.price ? c.price + ' ' + t('egp') : t('free'));
+      }
+      
+      priceEl.textContent = priceDisplay;
+      if (priceDisplay === t('free')) priceEl.classList.add('free');
+      else priceEl.classList.remove('free');
+
+      // Image
+      const imgContainer = document.getElementById('courseImage');
+      if (c.imageUrl) {
+        const processedUrl = getDirectImageUrl(c.imageUrl);
+        imgContainer.innerHTML = `<img src="${processedUrl}" alt="${c.title}" onerror="this.parentElement.innerHTML='<i class=\\'fas fa-graduation-cap\\'></i>'">`;
+        imgContainer.className = 'course-hero-img';
+      }
+
+      // Curriculum
+      const currSection = document.getElementById('curriculumSection');
+      const currList = document.getElementById('curriculumList');
+      if (currDisplay && currDisplay.trim()) {
+        const topics = currDisplay.split(/[–—\-\n]/).map(t => t.trim()).filter(t => t.length > 0);
+        currList.innerHTML = topics.map((topic, i) => `
+          <li>
+            <span class="num">${i + 1}</span>
+            <span>${topic}</span>
+          </li>
+        `).join('');
+      } else {
+        currSection.style.display = 'none';
+      }
+
+      // Enrollment data
+      document.getElementById('enrollCourseId').value = id;
+      document.getElementById('enrollCourseName').value = titleDisplay;
+    }
+
+    function showNotFound() {
+      document.getElementById('courseLoading').style.display = 'none';
+      document.getElementById('courseNotFound').style.display = 'block';
+    }
+
+    // Enrollment
+    function openEnrollModal() {
+      openModal('subscribeModal');
+    }
+
+    async function submitEnrollment(e) {
+      e.preventDefault();
+      const form = e.target;
+      const btn = form.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      btn.innerHTML = '<div class="spinner" style="width:20px;height:20px;border-width:2px;margin:0 auto"></div>';
+
+      try {
+        await db.collection('subscriptions').add({
+          studentName: form.studentName.value.trim(),
+          studentEmail: form.studentEmail.value.trim(),
+          studentPhone: form.studentPhone.value.trim(),
+          message: form.message.value.trim(),
+          courseId: form.courseId.value,
+          courseName: form.courseName.value,
+          status: 'new',
+          createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+
+        showToast(t('subscribe_success'), 'success');
+        closeModal('subscribeModal');
+        form.reset();
+        // Restore hidden fields
+        document.getElementById('enrollCourseId').value = getCourseId();
+      } catch (err) {
+        console.error('Enrollment error:', err);
+        showToast(t('subscribe_error') || 'Error submitting', 'error');
+      }
+
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fas fa-check-circle"></i> ' + t('subscribe_submit');
+    }
+
+    // Share
+    function shareCourse(platform) {
+      const url = window.location.href;
+      const title = document.getElementById('courseTitle').textContent;
+      let shareUrl = '';
+
+      switch (platform) {
+        case 'facebook':
+          shareUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
+          break;
+        case 'twitter':
+          shareUrl = `https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}&text=${encodeURIComponent(title)}`;
+          break;
+        case 'whatsapp':
+          shareUrl = `https://wa.me/?text=${encodeURIComponent(title + ' - ' + url)}`;
+          break;
+        case 'copy':
+          navigator.clipboard.writeText(url).then(() => showToast(t('link_copied') || 'Link copied!', 'success'));
+          return;
+      }
+
+      if (shareUrl) window.open(shareUrl, '_blank', 'width=600,height=400');
+    }
+
+    // Re-render on language change
+    window.addEventListener('sigma-lang-change', () => {
+      loadCourse();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Categories | Sigma Hub Admin</title>
+  <link rel="icon" href="../assets/logo.png" type="image/png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body data-page="admin-categories">
+
+  <div class="admin-layout">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+      <div class="sidebar-header">
+        <img src="../assets/logo.png" alt="Sigma Hub" style="height:32px">
+        <h3>SIGMA <span>HUB</span></h3>
+        <button class="sidebar-close-btn"><i class="fas fa-times"></i></button>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="sidebar-section">
+          <div class="sidebar-section-title" data-i18n="admin_overview">Overview</div>
+          <a href="dashboard.html" class="sidebar-link"><i class="fas fa-chart-pie"></i> <span data-i18n="admin_dashboard">Dashboard</span></a>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-section-title" data-i18n="admin_management">Management</div>
+          <a href="courses.html" class="sidebar-link"><i class="fas fa-graduation-cap"></i> <span data-i18n="admin_courses">Courses</span></a>
+          <a href="categories.html" class="sidebar-link active"><i class="fas fa-tags"></i> <span data-i18n="admin_categories">Categories</span></a>
+          <a href="admins.html" class="sidebar-link admin-only"><i class="fas fa-users-cog"></i> <span data-i18n="admin_admins">Admins</span></a>
+          <a href="subscriptions.html" class="sidebar-link"><i class="fas fa-user-plus"></i> <span data-i18n="admin_subs">Subscriptions</span></a>
+          <a href="messages.html" class="sidebar-link"><i class="fas fa-envelope"></i> <span data-i18n="admin_messages">Messages</span></a>
+          <a href="settings.html" class="sidebar-link"><i class="fas fa-cog"></i> <span data-i18n="admin_settings">Settings</span></a>
+        </div>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="avatar">A</div>
+          <div class="user-info"><div class="user-name">Admin</div><div class="user-role">Admin</div></div>
+        </div>
+        <button class="btn btn-ghost btn-sm" style="width:100%;margin-top:var(--space-sm)" onclick="logoutAdmin()">
+          <i class="fas fa-sign-out-alt"></i> <span data-i18n="admin_logout">Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="sidebar-overlay"></div>
+
+    <main class="admin-main">
+      <header class="admin-header">
+        <div class="admin-header-left">
+          <button class="sidebar-toggle-btn"><i class="fas fa-bars"></i></button>
+          <h2 data-i18n="admin_categories">Categories</h2>
+        </div>
+        <div class="admin-header-right">
+          <button class="toggle-btn" onclick="toggleTheme()"><i id="themeIcon" class="fas fa-sun"></i></button>
+          <button class="toggle-btn" onclick="toggleLang()" id="langBtn" style="font-weight:700;font-size:0.8rem">عربي</button>
+        </div>
+      </header>
+
+      <div class="admin-content">
+        <div class="data-table-wrapper">
+          <div class="data-table-header">
+            <h3 data-i18n="admin_categories">Categories</h3>
+            <button class="btn btn-primary btn-sm" onclick="openCategoryModal()">
+              <i class="fas fa-plus"></i> <span data-i18n="category_add">Add Category</span>
+            </button>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th data-i18n="category_name">Category Name</th>
+                  <th>ID</th>
+                  <th data-i18n="actions">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="categoriesTableBody">
+                <tr><td colspan="3" style="text-align:center;padding:40px">
+                  <div class="page-loader">
+                    <div class="loader-brand">SIGMA <span>HUB</span></div>
+                    <div class="loader-dots"><span></span><span></span><span></span></div>
+                  </div>
+                </td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Category Modal -->
+  <div class="modal-overlay" id="categoryModal">
+    <div class="modal" style="max-width:400px">
+      <div class="modal-header">
+        <h3 id="categoryModalTitle" data-i18n="category_add">Add Category</h3>
+        <button class="modal-close" onclick="closeModal('categoryModal')"><i class="fas fa-times"></i></button>
+      </div>
+      <form class="modal-body" id="categoryForm" onsubmit="saveCategory(event)">
+        <div class="form-group">
+          <label class="form-label" data-i18n="category_name_en">Name (English)</label>
+          <input type="text" class="form-input" name="name_en" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-i18n="category_name_ar">Name (Arabic)</label>
+          <input type="text" class="form-input" name="name_ar" required dir="rtl">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Internal ID (optional)</label>
+          <input type="text" class="form-input" name="catId" placeholder="e.g. mobile_dev">
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%" id="categorySubmitBtn">
+          <i class="fas fa-save"></i> <span data-i18n="save">Save</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+  <script src="../js/firebase-config.js"></script>
+  <script src="../js/translations.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

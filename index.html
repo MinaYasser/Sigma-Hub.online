@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sigma Hub - Professional Academy for Cybersecurity, AI, Data Analysis, Ethical Hacking & German Language courses. Start your career today.">
+  <title>Sigma Hub | Professional Academy</title>
+  <link rel="icon" href="assets/logo.png" type="image/png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- PWA Meta Tags -->
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#070d1a">
+  <link rel="apple-touch-icon" href="/assets/icon-192.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body data-page="home">
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="navbar-brand">
+        <img src="assets/logo.png" alt="Sigma Hub Logo">
+        <span>SIGMA</span> HUB
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html" class="active" data-i18n="nav_home">Home</a>
+        <a href="courses.html" data-i18n="nav_courses">Courses</a>
+        <a href="contact.html" data-i18n="nav_contact">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <button class="toggle-btn" onclick="toggleTheme()" title="Toggle Theme">
+          <i id="themeIcon" class="fas fa-sun"></i>
+        </button>
+        <button class="toggle-btn" onclick="toggleLang()" id="langBtn" style="font-weight:700;font-size:0.8rem">عربي</button>
+        <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-particles"></div>
+    <div class="container flex items-center hero-inner">
+      <div class="hero-content">
+        <h1>
+          <span data-i18n="hero_title_1">Unlock Your Future with</span><br>
+          <span class="highlight" data-i18n="hero_title_2">Sigma Hub</span>
+        </h1>
+        <p data-i18n="hero_desc">Professional courses in Cybersecurity, AI, Data Analysis, Ethical Hacking, and German Language. Start your journey to success today.</p>
+        <div class="hero-actions">
+          <a href="courses.html" class="btn btn-accent btn-lg"><i class="fas fa-graduation-cap"></i> <span data-i18n="hero_btn_courses">Browse Courses</span></a>
+          <a href="contact.html" class="btn btn-outline btn-lg"><i class="fas fa-envelope"></i> <span data-i18n="hero_btn_contact">Contact Us</span></a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <div class="hero-visual">
+          <div class="floating-card">
+            <i class="fas fa-shield-halved"></i>
+            <h4 data-i18n="float_cyber">Cybersecurity</h4>
+            <p data-i18n="float_cyber_desc">Professional Diploma</p>
+          </div>
+          <div class="floating-card">
+            <i class="fas fa-robot"></i>
+            <h4 data-i18n="float_ai">AI & Data</h4>
+            <p data-i18n="float_ai_desc">Career Path</p>
+          </div>
+          <div class="floating-card">
+            <i class="fas fa-language"></i>
+            <h4 data-i18n="float_german">German Language</h4>
+            <p data-i18n="float_german_desc">All Levels</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="stats">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-number" data-target="15">0+</div>
+          <div class="stat-label" data-i18n="stat_courses">Courses</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" data-target="500">0+</div>
+          <div class="stat-label" data-i18n="stat_students">Students</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" data-target="1000">0+</div>
+          <div class="stat-label" data-i18n="stat_hours">Training Hours</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" data-target="20">0+</div>
+          <div class="stat-label" data-i18n="stat_instructors">Expert Instructors</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <h2 data-i18n="cat_title">Our Categories</h2>
+        <p data-i18n="cat_desc">Explore our diverse range of professional courses designed to elevate your career</p>
+      </div>
+      <div class="grid grid-4 reveal">
+        <div class="category-card" onclick="window.location.href='courses.html'">
+          <i class="fas fa-shield-halved"></i>
+          <h3 data-i18n="cat_cyber">Cybersecurity</h3>
+          <p data-i18n="cat_cyber_desc">SOC, Ethical Hacking, Pentesting</p>
+        </div>
+        <div class="category-card" onclick="window.location.href='courses.html'">
+          <i class="fas fa-brain"></i>
+          <h3 data-i18n="cat_ai">AI & Data Science</h3>
+          <p data-i18n="cat_ai_desc">Machine Learning, Data Analysis</p>
+        </div>
+        <div class="category-card" onclick="window.location.href='courses.html'">
+          <i class="fas fa-language"></i>
+          <h3 data-i18n="cat_german">German Language</h3>
+          <p data-i18n="cat_german_desc">A1 to C2 Levels</p>
+        </div>
+        <div class="category-card" onclick="window.location.href='courses.html'">
+          <i class="fas fa-road"></i>
+          <h3 data-i18n="cat_career">Career Paths</h3>
+          <p data-i18n="cat_career_desc">Complete Professional Tracks</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Courses -->
+  <section class="section" style="background:var(--bg-secondary)">
+    <div class="container">
+      <div class="section-header reveal">
+        <h2 data-i18n="nav_courses">Courses</h2>
+        <p data-i18n="courses_desc">Discover professional courses designed to help you master new skills</p>
+      </div>
+      <div class="grid grid-3 reveal" id="featuredCourses">
+        <div class="page-loader" style="grid-column:1/-1">
+          <div class="loader-brand">SIGMA <span>HUB</span></div>
+          <div class="loader-dots"><span></span><span></span><span></span></div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:var(--space-xl)" class="reveal">
+        <a href="courses.html" class="btn btn-outline-primary btn-lg"><i class="fas fa-arrow-right"></i> <span data-i18n="hero_btn_courses">Browse All Courses</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features / Why Choose Us -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <h2 data-i18n="feat_title">Why Choose Sigma Hub?</h2>
+        <p data-i18n="feat_desc">We deliver world-class education with hands-on experience</p>
+      </div>
+      <div class="grid grid-3 reveal">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+          <h3 data-i18n="feat_1_title">Expert Instructors</h3>
+          <p data-i18n="feat_1_desc">Learn from industry professionals with real-world experience</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-laptop-code"></i></div>
+          <h3 data-i18n="feat_2_title">Hands-on Projects</h3>
+          <p data-i18n="feat_2_desc">Apply your knowledge through practical labs and real projects</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-clock"></i></div>
+          <h3 data-i18n="feat_3_title">Flexible Learning</h3>
+          <p data-i18n="feat_3_desc">Study at your own pace with lifetime access to materials</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-briefcase"></i></div>
+          <h3 data-i18n="feat_4_title">Career Support</h3>
+          <p data-i18n="feat_4_desc">Get guidance and support to launch or advance your career</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-certificate"></i></div>
+          <h3 data-i18n="feat_5_title">Certifications</h3>
+          <p data-i18n="feat_5_desc">Earn recognized certificates upon course completion</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-users"></i></div>
+          <h3 data-i18n="feat_6_title">Community</h3>
+          <p data-i18n="feat_6_desc">Join a network of learners and professionals worldwide</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="container reveal">
+      <h2 data-i18n="cta_title">Ready to Start Your Journey?</h2>
+      <p data-i18n="cta_desc">Join thousands of students who have transformed their careers with Sigma Hub</p>
+      <a href="courses.html" class="btn btn-accent btn-lg"><i class="fas fa-rocket"></i> <span data-i18n="cta_btn">Get Started Now</span></a>
+    </div>
+  </section>
+
+  <!-- Subscribe Modal -->
+  <div class="modal-overlay" id="subscribeModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="subModalTitle" data-i18n="sub_title">Subscribe to Course</h3>
+        <button class="modal-close" onclick="closeModal('subscribeModal')"><i class="fas fa-times"></i></button>
+      </div>
+      <form class="modal-body" id="subscribeForm" onsubmit="submitSubscription(event)">
+        <input type="hidden" name="courseId" id="subCourseId">
+        <input type="hidden" name="courseName" id="subCourseName">
+        <div class="form-group">
+          <label class="form-label" data-i18n="sub_name">Full Name</label>
+          <input type="text" class="form-input" name="studentName" required data-i18n-placeholder="sub_name">
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-i18n="sub_email">Email Address</label>
+          <input type="email" class="form-input" name="studentEmail" required data-i18n-placeholder="sub_email">
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-i18n="sub_phone">Phone Number</label>
+          <input type="tel" class="form-input" name="studentPhone" required data-i18n-placeholder="sub_phone">
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-i18n="sub_message">Additional Notes (Optional)</label>
+          <textarea class="form-textarea" name="message" rows="3" data-i18n-placeholder="sub_message"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%"><i class="fas fa-paper-plane"></i> <span data-i18n="sub_submit">Submit Application</span></button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="navbar-brand">
+            <img src="assets/logo.png" alt="Sigma Hub" style="height:40px;width:40px;border-radius:50%;object-fit:cover;padding:2px;background:var(--bg-secondary);border:2px solid rgba(var(--primary-rgb),0.2)">
+          </a>
+          <p data-i18n="footer_desc">Professional academy for technology, cybersecurity, AI, and German language courses.</p>
+          <div class="footer-social">
+            <a href="#" class="social-facebook" target="_blank"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-instagram" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-twitter" target="_blank"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-linkedin" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" class="social-youtube" target="_blank"><i class="fab fa-youtube"></i></a>
+            <a href="#" class="social-tiktok" target="_blank"><i class="fab fa-tiktok"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer_links">Quick Links</h4>
+          <ul>
+            <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+            <li><a href="courses.html" data-i18n="footer_courses">Our Courses</a></li>
+            <li><a href="contact.html" data-i18n="footer_contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="cat_title">Categories</h4>
+          <ul>
+            <li><a href="courses.html" data-i18n="cat_cyber">Cybersecurity</a></li>
+            <li><a href="courses.html" data-i18n="cat_ai">AI & Data Science</a></li>
+            <li><a href="courses.html" data-i18n="cat_german">German Language</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer_info">Contact Info</h4>
+          <ul class="footer-contact">
+            <li><i class="fas fa-envelope"></i> <span class="site-email">info@sigma-hub.online</span></li>
+            <li><i class="fas fa-phone"></i> <span class="site-phone"></span></li>
+            <li><i class="fab fa-whatsapp"></i> <a href="#" class="site-whatsapp"></a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Sigma Hub. <span data-i18n="footer_rights">All Rights Reserved</span>.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+
+  <!-- App Scripts -->
+  <script src="js/firebase-config.js"></script>
+  <script src="js/translations.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
